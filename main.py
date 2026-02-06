@@ -1,52 +1,43 @@
 import uvicorn
 import threading
-from usuarios.infrastructure.api.v1 import create_users_app
-from gateway.app import create_main_app
+from infrastructure.api.usuario_app import create_usuarios_app
+from infrastructure.api.pedido_app import create_pedidos_app
 from core.config import settings
 
 
-def run_main_server():
-    """Ejecuta el servidor principal/gateway en puerto 8000"""
-    app = create_main_app()
-    uvicorn.run(app, host="0.0.0.0", port=settings.api_main_port, log_level="info")
+def run_usuarios_server():
+    app = create_usuarios_app()
+    uvicorn.run(app, host="0.0.0.0", port=settings.usuarios_port, log_level="info")
 
 
-def run_users_server():
-    """Ejecuta el servidor de usuarios en puerto 8001"""
-    app = create_users_app()
-    uvicorn.run(app, host="0.0.0.0", port=settings.api_users_port, log_level="info")
+def run_pedidos_server():
+    app = create_pedidos_app()
+    uvicorn.run(app, host="0.0.0.0", port=settings.pedidos_port, log_level="info")
 
 
 def main():
-    """
-    Punto de entrada principal.
-    Ejecuta ambos servidores en paralelo usando threads.
-    """
-    print("=" * 50)
-    print(f"🚀 {settings.app_name} v{settings.version}")
-    print("=" * 50)
-    print(f"🌐 Main Gateway:  http://localhost:{settings.api_main_port}")
-    print(f"   └── Docs:      http://localhost:{settings.api_main_port}/docs")
-    print(f"👥 Users API:     http://localhost:{settings.api_users_port}")
-    print(f"   └── Docs:      http://localhost:{settings.api_users_port}/docs")
-    print("=" * 50)
+    print("=" * 55)
+    print(f"  {settings.app_name} v{settings.version}")
+    print("=" * 55)
+    print(f"  USUARIOS:  http://localhost:{settings.usuarios_port}/docs")
+    print(f"  PEDIDOS:   http://localhost:{settings.pedidos_port}/docs")
+    print("=" * 55)
     
-    # Crear threads para ambos servidores
-    main_thread = threading.Thread(target=run_main_server, daemon=True)
-    users_thread = threading.Thread(target=run_users_server, daemon=True)
+    usuarios_thread = threading.Thread(target=run_usuarios_server, daemon=True)
+    pedidos_thread = threading.Thread(target=run_pedidos_server, daemon=True)
     
-    # Iniciar ambos servidores
-    main_thread.start()
-    users_thread.start()
+    usuarios_thread.start()
+    pedidos_thread.start()
     
-    # Mantener el programa corriendo
     try:
-        main_thread.join()
-        users_thread.join()
+        usuarios_thread.join()
+        pedidos_thread.join()
     except KeyboardInterrupt:
-        print("\n👋 Servidores detenidos")
+        print("\nServidores detenidos")
 
 
 if __name__ == "__main__":
     main()
+
+
 

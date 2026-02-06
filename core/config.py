@@ -2,13 +2,13 @@ from pydantic_settings import BaseSettings
 
 
 class Settings(BaseSettings):
+    """Configuración de la aplicación"""
     app_name: str = "Hexagonal Microservices"
-    description: str = "API de Usuarios - Microservicios"
+    description: str = "Microservicios con Arquitectura Hexagonal"
     version: str = "1.0.0"
-
-    api_main_port: int = 8000    # Main/Gateway
-    api_users_port: int = 8001   # Users API
-
+    
+    usuarios_port: int = 8001  # Microservicio de Usuarios
+    pedidos_port: int = 8002   # Microservicio de Pedidos
     debug: bool = True
 
     class Config:
